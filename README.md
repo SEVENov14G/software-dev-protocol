@@ -34,10 +34,13 @@ curl -fsSL https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/ma
 Windows PowerShell：
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/install.ps1))) -Tool workbuddy
+& ([scriptblock]::Create((irm -UseBasicParsing https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/install.ps1).TrimStart([char]0xFEFF))) -Tool workbuddy
 ```
 
-（不带参数时用 `irm https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/install.ps1 | iex`；用内存 scriptblock 形式可绕开系统「禁止运行脚本」的执行策略。）
+说明：
+- `.TrimStart([char]0xFEFF)` 去掉脚本开头的 BOM，否则内存解析会报语法错；
+- 用内存 scriptblock 形式可绕开系统「禁止运行脚本」的执行策略；
+- 也可不用 `-Tool`，脚本会自动探测已安装的工具。
 
 `--tool` / `-Tool`：`workbuddy`（`~/.workbuddy/skills/software-dev-protocol/`）、`claude`（`~/.claude/skills/software-dev-protocol/`）、`project`（当前项目 `.skills/software-dev-protocol/`）；用 `--dir` / `-Dir` 直接指定目录。不带参数时自动探测。
 

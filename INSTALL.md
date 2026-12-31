@@ -28,10 +28,10 @@ curl -fsSL https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/ma
 **Windows PowerShell：**
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/install.ps1))) -Tool workbuddy
+& ([scriptblock]::Create((irm -UseBasicParsing https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/install.ps1).TrimStart([char]0xFEFF))) -Tool workbuddy
 ```
 
-（也可把 `-Tool` 换成 `claude` / `project`，或用 `-Dir "<目录>"`。若系统执行策略禁止运行脚本，请用上面这种内存 scriptblock 形式，不要下载成 .ps1 再执行。）
+（`.TrimStart([char]0xFEFF)` 用于去掉脚本开头的 BOM，必须保留；也可把 `-Tool` 换成 `claude` / `project`，或用 `-Dir "<目录>"`。若系统执行策略禁止运行脚本，请用上面这种内存 scriptblock 形式，不要下载成 .ps1 再执行。）
 
 **沙箱禁止执行远程脚本时（手动安装）：**
 
