@@ -9,8 +9,10 @@ set -eu
 REPO="SEVENov14G/software-dev-protocol"
 NAME="software-dev-protocol"
 BASE_URL="${SDP_BASE_URL:-https://github.com/${REPO}/releases/latest/download}"
-ZIP_URL="${BASE_URL}/${NAME}.zip"
-SUMS_URL="${BASE_URL}/SHA256SUMS.txt"
+# 附加时间戳查询参数，避免中间代理/缓存返回过期的 404
+CACHE_BUST="$(date +%s 2>/dev/null || echo 1)"
+ZIP_URL="${BASE_URL}/${NAME}.zip?ts=${CACHE_BUST}"
+SUMS_URL="${BASE_URL}/SHA256SUMS.txt?ts=${CACHE_BUST}"
 
 TOOL="auto"
 TARGET_OPT=""

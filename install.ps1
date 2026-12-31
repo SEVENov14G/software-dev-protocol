@@ -18,8 +18,10 @@ $Repo = 'SEVENov14G/software-dev-protocol'
 $Name = 'software-dev-protocol'
 $BaseUrl = $env:SDP_BASE_URL
 if (-not $BaseUrl) { $BaseUrl = "https://github.com/$Repo/releases/latest/download" }
-$ZipUrl = "$BaseUrl/$Name.zip"
-$SumsUrl = "$BaseUrl/SHA256SUMS.txt"
+# 附加时间戳查询参数，避免中间代理/缓存返回过期的 404
+$ts = (Get-Date).Ticks
+$ZipUrl = "$BaseUrl/$Name.zip?ts=$ts"
+$SumsUrl = "$BaseUrl/SHA256SUMS.txt?ts=$ts"
 
 function Resolve-Target {
   if ($Dir) { return $Dir }
