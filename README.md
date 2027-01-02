@@ -48,7 +48,7 @@ Windows PowerShell：
 
 ### 手动安装
 
-1. 下载 [最新 Release 的 software-dev-protocol.zip](https://github.com/SEVENov14G/software-dev-protocol/releases/latest/download/software-dev-protocol.zip)（可用 `SHA256SUMS.txt` 校验）；
+1. 下载 [仓库内离线包 software-dev-protocol.zip](https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/dist/software-dev-protocol.zip)（Release 页有附件时也可从 Latest Release 下载；校验清单：[dist/SHA256SUMS.txt](https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/dist/SHA256SUMS.txt)）；
 2. 解压得到 `software-dev-protocol/`；
 3. 复制到你的技能目录（WorkBuddy：`~/.workbuddy/skills/`；Claude Code：`~/.claude/skills/`；其它：项目内 `.skills/`）；
 4. 新开会话即生效。

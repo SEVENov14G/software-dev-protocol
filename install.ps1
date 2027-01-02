@@ -18,6 +18,8 @@ $Repo = 'SEVENov14G/software-dev-protocol'
 $Name = 'software-dev-protocol'
 $BaseUrl = $env:SDP_BASE_URL
 if (-not $BaseUrl) { $BaseUrl = "https://github.com/$Repo/releases/latest/download" }
+$FallbackUrl = $env:SDP_FALLBACK_URL
+if (-not $FallbackUrl) { $FallbackUrl = "https://raw.githubusercontent.com/$Repo/main/dist" }
 # 附加时间戳查询参数，避免中间代理/缓存返回过期的 404
 $ts = (Get-Date).Ticks
 $ZipUrl = "$BaseUrl/$Name.zip?ts=$ts"
@@ -49,7 +51,16 @@ New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 try {
   $zipPath = Join-Path $tmp "$Name.zip"
   Write-Host "下载 $ZipUrl"
-  Invoke-WebRequest -UseBasicParsing -Uri $ZipUrl -OutFile $zipPath
+  try {
+    Invoke-WebRequest -UseBasicParsing -Uri $ZipUrl -OutFile $zipPath
+  } catch {
+    if ($FallbackUrl -and $FallbackUrl -ne $BaseUrl) {
+      $ZipUrl = "$FallbackUrl/$Name.zip?ts=$ts"
+      $SumsUrl = "$FallbackUrl/SHA256SUMS.txt?ts=$ts"
+      Write-Host "Release 下载不可用，改用仓库内离线包：$ZipUrl"
+      Invoke-WebRequest -UseBasicParsing -Uri $ZipUrl -OutFile $zipPath
+    } else { throw }
+  }
 
   $sumsPath = Join-Path $tmp 'SHA256SUMS.txt'
   $gotSums = $false

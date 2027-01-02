@@ -8,7 +8,9 @@ set -eu
 
 REPO="SEVENov14G/software-dev-protocol"
 NAME="software-dev-protocol"
+# 下载基址：环境变量 SDP_BASE_URL 可覆盖；默认先试 Release 资产，失败自动回退到仓库内 dist 目录（raw）
 BASE_URL="${SDP_BASE_URL:-https://github.com/${REPO}/releases/latest/download}"
+FALLBACK_URL="${SDP_FALLBACK_URL:-https://raw.githubusercontent.com/${REPO}/main/dist}"
 # 附加时间戳查询参数，避免中间代理/缓存返回过期的 404
 CACHE_BUST="$(date +%s 2>/dev/null || echo 1)"
 ZIP_URL="${BASE_URL}/${NAME}.zip?ts=${CACHE_BUST}"
@@ -82,7 +84,17 @@ TMP="$(mktemp -d /tmp/sdp-install.XXXXXX 2>/dev/null || mktemp -d 2>/dev/null ||
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
 echo "下载 ${ZIP_URL}"
-dl "$ZIP_URL" "$TMP/$NAME.zip"
+if ! dl "$ZIP_URL" "$TMP/$NAME.zip" 2>/dev/null; then
+  if [ -n "$FALLBACK_URL" ] && [ "$FALLBACK_URL" != "$BASE_URL" ]; then
+    FALLBACK_ZIP_URL="${FALLBACK_URL}/${NAME}.zip?ts=${CACHE_BUST}"
+    echo "Release 下载不可用，改用仓库内离线包：${FALLBACK_ZIP_URL}"
+    dl "$FALLBACK_ZIP_URL" "$TMP/$NAME.zip"
+    SUMS_URL="${FALLBACK_URL}/SHA256SUMS.txt?ts=${CACHE_BUST}"
+  else
+    echo "下载失败：${ZIP_URL}" >&2
+    exit 1
+  fi
+fi
 
 if dl "$SUMS_URL" "$TMP/SHA256SUMS.txt" 2>/dev/null; then
   EXPECT="$(awk -v f="$NAME.zip" '{n=$2; sub(/^\*/,"",n); if (n==f) {print tolower($1); exit}}' "$TMP/SHA256SUMS.txt" | tr -d '\\\r')"

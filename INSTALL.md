@@ -3,9 +3,9 @@
 你正在阅读 **software-dev-protocol（软件交付协作规范）** 的安装说明。目标：把本仓库完整安装到当前智能体可读取的 skills 目录，并使它在后续对话中生效。
 
 - 仓库：`https://github.com/SEVENov14G/software-dev-protocol`
-- 版本文件：`VERSION`（当前 `1.0.0`）
-- 完整技能包（zip）：`https://github.com/SEVENov14G/software-dev-protocol/releases/latest/download/software-dev-protocol.zip`
-- 校验清单：`https://github.com/SEVENov14G/software-dev-protocol/releases/latest/download/SHA256SUMS.txt`
+- 版本文件：`VERSION`（当前 `1.3.0`）
+- 完整技能包（zip）：`https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/dist/software-dev-protocol.zip`（安装脚本会优先尝试 Release 资产，失败自动改用这个仓库内离线包）
+- 校验清单：`https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/dist/SHA256SUMS.txt`
 
 ## 第一步：确定安装目标目录
 
@@ -35,8 +35,8 @@ curl -fsSL https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/ma
 
 **沙箱禁止执行远程脚本时（手动安装）：**
 
-1. 下载 zip：`https://github.com/SEVENov14G/software-dev-protocol/releases/latest/download/software-dev-protocol.zip`；
-2. 下载校验清单并按 SHA-256 校验 zip（`SHA256SUMS.txt` 中 `software-dev-protocol.zip` 一行）；
+1. 下载 zip：`https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/dist/software-dev-protocol.zip`；
+2. 下载校验清单并按 SHA-256 校验 zip（`SHA256SUMS.txt` 中 `software-dev-protocol.zip` 一行）：`https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/dist/SHA256SUMS.txt`；
 3. 解压后得到 `software-dev-protocol/` 目录，把它整个复制到目标目录（目标目录最终应包含 `SKILL.md`、`references/`、`assets/`、`VERSION`）；
 4. 若目标目录已有旧版，先备份或直接覆盖。
 
@@ -45,7 +45,7 @@ curl -fsSL https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/ma
 确认目标目录下同时存在：
 
 - `SKILL.md`
-- `VERSION`（读出内容应为 `1.0.0` 或更高）
+- `VERSION`（读出内容应为 `1.3.0` 或更高）
 - `references/plan-template.md`
 - `references/release-checklist.md`
 - `references/bugfix-and-postmortem.md`
@@ -62,6 +62,6 @@ curl -fsSL https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/ma
 
 ## 若安装失败
 
-- 无法访问 GitHub：把 `https://github.com/SEVENov14G/software-dev-protocol/releases/latest/download/software-dev-protocol.zip` 交给用户手动下载，再按上面的「手动安装」步骤操作；或使用网络可用的镜像 / 代理重试。
+- 无法访问 GitHub：把 `https://raw.githubusercontent.com/SEVENov14G/software-dev-protocol/main/dist/software-dev-protocol.zip` 交给用户手动下载，再按上面的「手动安装」步骤操作；或使用网络可用的镜像 / 代理重试。
 - 没有写入权限：改用 `--dir` 指向当前项目内可写目录，并在回复中说明这是项目级安装。
 - 安装脚本失败时不要反复重试下载；报告实际报错原文与已尝试步骤。
