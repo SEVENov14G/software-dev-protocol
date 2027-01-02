@@ -1,2 +1,2 @@
-536bc3d8a944cc6892ef7784e2102a015bee172f0af7739be48b55d15dde8907  software-dev-protocol.zip
-536bc3d8a944cc6892ef7784e2102a015bee172f0af7739be48b55d15dde8907  software-dev-protocol-v1.2.0.zip
+7a6ec8b1234c69d4d0501752e86f116b2c8017ce46f4e1bc1db662103cd3d96b  software-dev-protocol.zip
+7a6ec8b1234c69d4d0501752e86f116b2c8017ce46f4e1bc1db662103cd3d96b  software-dev-protocol-v1.3.0.zip
